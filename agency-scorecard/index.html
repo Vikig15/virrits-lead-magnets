@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency Scale Readiness Scorecard | VIRRITS</title>
+  <meta name="description" content="A 2-minute assessment to find out if your agency operations can handle growth — or if they'll break under pressure.">
+  <meta property="og:title" content="How Ready Is Your Agency to Scale?">
+  <meta property="og:description" content="Take the 2-minute Scale Readiness Scorecard. 15 questions. 5 categories. Instant results.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Grocky';
+      src: url('grocky.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0b;
+      --bg-card: #111115;
+      --bg-alt: #0f0f14;
+      --purple: #9333ea;
+      --purple-dark: #6b21a8;
+      --purple-mid: #7c3aed;
+      --purple-light: #a855f7;
+      --green: #22c55e;
+      --green-light: #4ade80;
+      --cyan: #06b6d4;
+      --cyan-light: #22d3ee;
+      --white: #ffffff;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.15);
+      --border-glow: rgba(147,51,234,0.5);
+      --glow-purple: rgba(147,51,234,0.15);
+      --glow-purple-strong: rgba(147,51,234,0.35);
+      --glow-green: rgba(34,197,94,0.15);
+      --glow-green-strong: rgba(34,197,94,0.3);
+      --glow-cyan: rgba(6,182,212,0.15);
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --font-heading: 'Grocky', 'Impact', 'Arial Black', sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --tier-red: #ef4444;
+      --tier-orange: #f97316;
+      --tier-yellow: #eab308;
+      --tier-green: #22c55e;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* === GRAIN === */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* === MESH GRADIENT === */
+    .mesh-gradient {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      opacity: 0.7;
+      background:
+        radial-gradient(at 27% 37%, var(--purple-dark) 0px, transparent 50%),
+        radial-gradient(at 97% 21%, var(--purple) 0px, transparent 50%),
+        radial-gradient(at 52% 99%, var(--cyan) 0px, transparent 50%),
+        radial-gradient(at 10% 29%, var(--green) 0px, transparent 50%),
+        radial-gradient(at 97% 96%, var(--purple-mid) 0px, transparent 50%),
+        radial-gradient(at 33% 50%, var(--cyan-light) 0px, transparent 50%),
+        radial-gradient(at 79% 53%, var(--purple-light) 0px, transparent 50%);
+      filter: blur(100px) saturate(150%);
+      animation: meshMove 20s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes meshMove {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* === PARTICLE GRID === */
+    .particle-grid {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 30s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    /* === APP CONTAINER === */
+    #app {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* === SCREEN SYSTEM === */
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+
+    .screen.active { display: flex; }
+    .screen.visible { opacity: 1; transform: translateY(0); }
+
+    /* === BADGE === */
+    .badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid var(--green);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 20px var(--glow-green), inset 0 0 10px var(--glow-green);
+      animation: badgePulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 20px var(--glow-green), inset 0 0 10px var(--glow-green); }
+      50% { box-shadow: 0 0 30px var(--glow-green-strong), inset 0 0 15px var(--glow-green); }
+    }
+
+    /* === INTRO SCREEN === */
+    #screen-intro { text-align: center; }
+
+    #screen-intro h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #fff 0%, var(--purple-light) 50%, var(--cyan-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .intro-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(255,255,255,0.7);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .intro-features {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .intro-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      background: rgba(17,17,21,0.5);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .intro-feature span { font-size: 1.1rem; }
+
+    /* === CTA BUTTON === */
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1.1rem 2.5rem;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color: #050a05;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: var(--r-lg);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      box-shadow: 0 4px 20px var(--glow-green), inset 0 1px 0 rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: var(--font-body);
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .cta-button:hover::before { left: 100%; }
+
+    .cta-button:hover {
+      box-shadow: 0 8px 40px var(--glow-green-strong), 0 0 60px var(--glow-green), inset 0 1px 0 rgba(255,255,255,0.5);
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .cta-button:active { transform: translateY(-1px) scale(1.01); }
+
+    .cta-button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* === PROGRESS BAR === */
+    .progress-container {
+      width: 100%;
+      max-width: 720px;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .progress-section {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--purple-light);
+    }
+
+    .progress-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      border-radius: 3px;
+      transition: width 0.4s var(--ease);
+      box-shadow: 0 0 10px var(--glow-green-strong);
+      width: 0%;
+    }
+
+    /* === QUESTION CARD === */
+    .question-card {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(17, 17, 21, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 2.5rem;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow:
+        0 8px 32px var(--glow-purple),
+        0 0 0 1px rgba(147,51,234,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      background: linear-gradient(45deg, var(--purple), var(--cyan), var(--green), var(--purple));
+      border-radius: var(--r-xl);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.5s;
+      animation: holoBorder 4s linear infinite;
+      background-size: 300% 300%;
+    }
+
+    @keyframes holoBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .question-text {
+      font-family: var(--font-heading);
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+      color: var(--white);
+    }
+
+    /* === QUESTION TRANSITION === */
+    .question-inner {
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .question-inner.slide-out-left {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    .question-inner.slide-out-right {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+
+    .question-inner.slide-in-right {
+      animation: slideInRight 0.35s var(--ease) forwards;
+    }
+
+    .question-inner.slide-in-left {
+      animation: slideInLeft 0.35s var(--ease) forwards;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* === OPTIONS === */
+    .options { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .option-btn {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: rgba(15, 15, 20, 0.6);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      color: rgba(255,255,255,0.9);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      text-align: left;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    .option-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(15, 15, 20, 0.8);
+      transform: translateX(4px);
+      color: var(--white);
+    }
+
+    .option-btn:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.08);
+      box-shadow: 0 0 0 3px var(--glow-green), 0 4px 16px var(--glow-green);
+      color: var(--green-light);
+      transform: translateX(4px);
+    }
+
+    .option-btn.selected::before {
+      content: '';
+      position: absolute;
+      top: 50%; right: 1rem;
+      width: 20px; height: 20px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--glow-green-strong);
+    }
+
+    .option-btn.selected::after {
+      content: '';
+      position: absolute;
+      top: 50%; right: calc(1rem + 7px);
+      width: 6px; height: 10px;
+      transform: translateY(-55%) rotate(45deg);
+      border: 2px solid #050a05;
+      border-top: none;
+      border-left: none;
+    }
+
+    /* === QUESTION NAV === */
+    .question-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 720px;
+      margin-top: 1.5rem;
+    }
+
+    .nav-btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--r-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.25);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color: #050a05;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 4px 16px var(--glow-green);
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      box-shadow: 0 8px 28px var(--glow-green-strong);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.primary:disabled {
+      opacity: 0.35;
+      box-shadow: none;
+    }
+
+    /* === EMAIL CAPTURE === */
+    #screen-email { text-align: center; }
+
+    .email-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(17, 17, 21, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 3rem 2.5rem;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow:
+        0 8px 32px var(--glow-purple),
+        0 0 0 1px rgba(147,51,234,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .lock-icon {
+      width: 64px; height: 64px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 0 30px var(--glow-purple-strong);
+      animation: lockPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes lockPulse {
+      0%, 100% { box-shadow: 0 0 30px var(--glow-purple-strong); transform: scale(1); }
+      50% { box-shadow: 0 0 50px var(--glow-purple-strong); transform: scale(1.05); }
+    }
+
+    .email-card h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .email-card .email-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .email-form { display: flex; flex-direction: column; gap: 0.85rem; }
+
+    .form-row {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      background: rgba(15,15,20,0.7);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      transition: all 0.3s var(--ease);
+    }
+
+    .input-field::placeholder { color: var(--muted-2); }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--green);
+      background: rgba(15,15,20,0.95);
+      box-shadow: 0 0 0 3px var(--glow-green), 0 4px 12px var(--glow-green);
+    }
+
+    .input-field:hover:not(:focus) {
+      border-color: var(--border-strong);
+      background: rgba(15,15,20,0.85);
+    }
+
+    select.input-field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .email-form .cta-button {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .privacy-note {
+      font-size: 0.75rem;
+      color: var(--muted-2);
+      margin-top: 1rem;
+    }
+
+    .form-error {
+      color: var(--tier-red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: -0.25rem;
+      display: none;
+    }
+
+    .form-error.show { display: block; }
+
+    /* === RESULTS SCREEN === */
+    #screen-results {
+      text-align: center;
+      gap: 2.5rem;
+      padding-bottom: 4rem;
+    }
+
+    /* Score Ring */
+    .score-reveal { position: relative; margin-bottom: 0.5rem; }
+
+    .score-ring-container {
+      position: relative;
+      width: 200px; height: 200px;
+      margin: 0 auto;
+    }
+
+    .score-ring-bg, .score-ring-fill {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+    }
+
+    .score-ring-bg {
+      background: conic-gradient(rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.06) 100%);
+    }
+
+    .score-ring-fill {
+      background: conic-gradient(
+        var(--ring-color, var(--green)) 0%,
+        var(--ring-color, var(--green)) var(--score-pct, 0%),
+        transparent var(--score-pct, 0%),
+        transparent 100%
+      );
+      transition: --score-pct 1.5s var(--ease);
+      mask: radial-gradient(circle, transparent 65%, black 66%);
+      -webkit-mask: radial-gradient(circle, transparent 65%, black 66%);
+    }
+
+    .score-ring-glow {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--ring-color, var(--green)) 0%,
+        var(--ring-color, var(--green)) var(--score-pct, 0%),
+        transparent var(--score-pct, 0%),
+        transparent 100%
+      );
+      mask: radial-gradient(circle, transparent 60%, black 62%, black 68%, transparent 70%);
+      -webkit-mask: radial-gradient(circle, transparent 60%, black 62%, black 68%, transparent 70%);
+      filter: blur(12px);
+      opacity: 0.5;
+    }
+
+    .score-number-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-number {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .score-max {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Tier Card */
+    .tier-card {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(17, 17, 21, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 2.5rem 2rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      text-align: left;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .tier-card.visible { opacity: 1; transform: translateY(0); }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .tier-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .tier-description {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .tier-reality {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .tier-reality li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .tier-reality li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.85rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .tier-recommendation {
+      padding: 1.25rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* Breakdown */
+    .breakdown-section {
+      width: 100%;
+      max-width: 640px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .breakdown-section.visible { opacity: 1; transform: translateY(0); }
+
+    .breakdown-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .breakdown-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .bar-label {
+      width: 160px;
+      min-width: 160px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      text-align: right;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 1s var(--ease);
+      width: 0%;
+    }
+
+    .bar-score {
+      width: 55px;
+      min-width: 55px;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Results CTA */
+    .results-cta {
+      width: 100%;
+      max-width: 640px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .results-cta.visible { opacity: 1; transform: translateY(0); }
+
+    .results-cta .cta-button { margin-bottom: 0.75rem; }
+
+    .cta-subtext {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* === FOOTER === */
+    .scorecard-footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+      color: var(--muted-2);
+    }
+
+    .scorecard-footer a {
+      color: var(--purple-light);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .scorecard-footer a:hover { color: var(--white); }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 767px) {
+      #app { padding: 1.5rem 1rem; }
+
+      .question-card { padding: 1.75rem 1.25rem; }
+
+      .email-card { padding: 2rem 1.5rem; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .cta-button { width: 100%; padding: 1rem 1.5rem; font-size: 0.95rem; }
+
+      .bar-label {
+        width: 100px;
+        min-width: 100px;
+        font-size: 0.75rem;
+      }
+
+      .breakdown-bar { gap: 0.6rem; }
+
+      .score-ring-container { width: 160px; height: 160px; }
+
+      .score-number { font-size: 2.8rem; }
+
+      .tier-card { padding: 2rem 1.5rem; }
+
+      .option-btn { padding: 0.85rem 1rem; font-size: 0.9rem; padding-right: 3rem; }
+    }
+
+    @media (max-width: 380px) {
+      .intro-features { flex-direction: column; align-items: center; }
+      .bar-label { width: 80px; min-width: 80px; }
+    }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @supports not (backdrop-filter: blur(30px)) {
+      .question-card, .email-card { background: rgba(17,17,21,0.95); }
+    }
+
+    /* === LOADING STATE === */
+    .btn-loading { pointer-events: none; }
+    .btn-loading .btn-text { opacity: 0; }
+    .btn-loading .btn-spinner { display: block; }
+
+    .btn-spinner {
+      display: none;
+      width: 22px; height: 22px;
+      border: 3px solid rgba(0,0,0,0.2);
+      border-top-color: #050a05;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      position: absolute;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="mesh-gradient"></div>
+  <div class="particle-grid"></div>
+
+  <!-- App -->
+  <div id="app">
+
+    <!-- SCREEN 1: Intro -->
+    <section id="screen-intro" class="screen active">
+      <div class="badge">Free Assessment</div>
+      <h1>How Ready Is Your Agency to Scale?</h1>
+      <p class="intro-subtitle">A 2-minute assessment to find out if your operations can handle growth — or if they'll break under pressure.</p>
+      <div class="intro-features">
+        <div class="intro-feature"><span>15</span> Questions</div>
+        <div class="intro-feature"><span>5</span> Categories</div>
+        <div class="intro-feature"><span>2</span> Minutes</div>
+      </div>
+      <button class="cta-button" id="btn-start">
+        <span class="btn-text">Start Your Assessment</span>
+      </button>
+    </section>
+
+    <!-- SCREEN 2: Questions -->
+    <section id="screen-questions" class="screen">
+      <div class="progress-container">
+        <div class="progress-meta">
+          <span class="progress-section" id="progress-section">Owner Dependency</span>
+          <span class="progress-count" id="progress-count">1 / 15</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-inner" id="question-inner">
+          <h2 class="question-text" id="question-text"></h2>
+          <div class="options" id="options" role="group" aria-label="Answer options"></div>
+        </div>
+      </div>
+
+      <div class="question-nav">
+        <button class="nav-btn" id="btn-prev" disabled>Back</button>
+        <button class="nav-btn primary" id="btn-next" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Email Capture -->
+    <section id="screen-email" class="screen">
+      <div class="email-card">
+        <div class="lock-icon">📊</div>
+        <h2>Your Results Are Ready</h2>
+        <p class="email-desc">Enter your email to get your full results + a personalized breakdown of where to focus first.</p>
+        <form class="email-form" id="email-form" novalidate>
+          <div class="form-row">
+            <input type="text" class="input-field" id="input-name" placeholder="First name" autocomplete="given-name">
+            <input type="email" class="input-field" id="input-email" placeholder="Email address *" required autocomplete="email">
+          </div>
+          <div class="form-error" id="email-error">Please enter a valid email address.</div>
+          <div class="form-row">
+            <select class="input-field" id="input-agency-size">
+              <option value="" disabled selected>Agency size</option>
+              <option value="1-5 people">1-5 people</option>
+              <option value="6-10 people">6-10 people</option>
+              <option value="11-20 people">11-20 people</option>
+              <option value="21-30 people">21-30 people</option>
+              <option value="30+ people">30+ people</option>
+            </select>
+            <select class="input-field" id="input-revenue">
+              <option value="" disabled selected>Monthly revenue</option>
+              <option value="Under $25K">Under $25K</option>
+              <option value="$25K-$50K">$25K-$50K</option>
+              <option value="$50K-$100K">$50K-$100K</option>
+              <option value="$100K-$250K">$100K-$250K</option>
+              <option value="$250K+">$250K+</option>
+            </select>
+          </div>
+          <button type="submit" class="cta-button" id="btn-submit">
+            <span class="btn-text">Show My Results</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+        <p class="privacy-note">We respect your privacy. No spam, ever.</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Results -->
+    <section id="screen-results" class="screen">
+      <div class="score-reveal">
+        <div class="score-ring-container">
+          <div class="score-ring-bg"></div>
+          <div class="score-ring-fill" id="score-ring-fill"></div>
+          <div class="score-ring-glow" id="score-ring-glow"></div>
+          <div class="score-number-wrap">
+            <div class="score-number" id="score-number">0</div>
+            <div class="score-max">/ 150</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-card" id="tier-card">
+        <div class="tier-badge" id="tier-badge"></div>
+        <h2 class="tier-title" id="tier-title"></h2>
+        <p class="tier-description" id="tier-description"></p>
+        <ul class="tier-reality" id="tier-reality"></ul>
+        <div class="tier-recommendation" id="tier-recommendation"></div>
+      </div>
+
+      <div class="breakdown-section" id="breakdown-section">
+        <h3 class="breakdown-title">Section-by-Section Breakdown</h3>
+        <div id="breakdown-bars"></div>
+      </div>
+
+      <div class="results-cta" id="results-cta">
+        <a href="#" class="cta-button" id="results-cta-btn" target="_blank" rel="noopener">
+          <span class="btn-text" id="results-cta-text"></span>
+        </a>
+        <p class="cta-subtext" id="cta-subtext"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="scorecard-footer">
+    Built by <a href="https://virrits.com" target="_blank" rel="noopener">VIRRITS</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // CONFIGURATION
+    // ============================================================
+    const WEBHOOK_URL = 'https://hook.eu1.make.com/7nt1qghvxctf7w22i8t9w9w86qdwh85x';
+    const CTA_LINK = 'https://cal.com/viktor-georgiev-bujoqr/1-1-systems-with-viktor';
+
+    // ============================================================
+    // SCORECARD DATA (from JSON)
+    // ============================================================
+    const SECTIONS = [
+      {
+        id: 'owner_dependency',
+        name: 'Owner Dependency',
+        icon: '🎯',
+        questions: [
+          {
+            id: 1,
+            text: 'Can your team onboard a new client without your involvement?',
+            options: [
+              { text: 'Yes, fully — I just see the final update', points: 10 },
+              { text: 'Mostly — they handle it but check in on a few things', points: 6 },
+              { text: 'Partially — I\'m involved in key steps', points: 3 },
+              { text: 'No — I\'m part of every onboarding', points: 0 }
+            ]
+          },
+          {
+            id: 2,
+            text: 'If you took a week off with no communication, what would happen to fulfillment?',
+            options: [
+              { text: 'Nothing — the team runs without me', points: 10 },
+              { text: 'Minor slowdowns — a few decisions would wait', points: 6 },
+              { text: 'Significant delays — several things would stall', points: 3 },
+              { text: 'It would fall apart — I\'m involved in everything', points: 0 }
+            ]
+          },
+          {
+            id: 3,
+            text: 'How often does your team need your approval to move work forward?',
+            options: [
+              { text: 'Rarely — only for major decisions', points: 10 },
+              { text: 'Sometimes — a few times per week', points: 6 },
+              { text: 'Often — multiple times per day', points: 3 },
+              { text: 'Constantly — almost nothing moves without me', points: 0 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'systems_tools',
+        name: 'Systems & Tools',
+        icon: '⚙️',
+        questions: [
+          {
+            id: 4,
+            text: 'Do you have a single source of truth for project status?',
+            options: [
+              { text: 'Yes — one tool, everyone uses it, always updated', points: 10 },
+              { text: 'Mostly — one main tool, but people also use Slack/email for updates', points: 5 },
+              { text: 'Kind of — we have a tool but it\'s inconsistently updated', points: 2 },
+              { text: 'No — I have to ask around to know where things stand', points: 0 }
+            ]
+          },
+          {
+            id: 5,
+            text: 'How many tools does your team use daily for operations?',
+            options: [
+              { text: '1-2 tools, fully integrated', points: 10 },
+              { text: '3-4 tools, somewhat connected', points: 6 },
+              { text: '5+ tools, loosely connected', points: 3 },
+              { text: '5+ tools, completely disconnected', points: 0 }
+            ]
+          },
+          {
+            id: 6,
+            text: 'When data changes in one tool, does it automatically update elsewhere?',
+            options: [
+              { text: 'Yes — our tools are connected and sync automatically', points: 10 },
+              { text: 'Sometimes — a few integrations exist but not comprehensive', points: 5 },
+              { text: 'Rarely — we manually copy data between tools', points: 2 },
+              { text: 'Never — everything is manual', points: 0 }
+            ]
+          },
+          {
+            id: 7,
+            text: 'How would you describe your current project management setup?',
+            options: [
+              { text: 'Fully built out — folders, views, automations, dashboards, permissions', points: 10 },
+              { text: 'Partially configured — basic structure but missing key elements', points: 5 },
+              { text: 'Minimal — we use it but haven\'t really set it up properly', points: 2 },
+              { text: 'Nonexistent or abandoned — we tried but reverted to spreadsheets/Slack', points: 0 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'documentation_sops',
+        name: 'Documentation & SOPs',
+        icon: '📋',
+        questions: [
+          {
+            id: 8,
+            text: 'Do you have written SOPs for your core deliverables?',
+            options: [
+              { text: 'Yes — documented, maintained, and actually used', points: 10 },
+              { text: 'Partially — some docs exist but they\'re outdated or incomplete', points: 5 },
+              { text: 'Barely — a few notes scattered around but nothing structured', points: 2 },
+              { text: 'No — it\'s all in people\'s heads', points: 0 }
+            ]
+          },
+          {
+            id: 9,
+            text: 'How long does it take a new hire to get fully productive?',
+            options: [
+              { text: '1-2 weeks — clear onboarding, documented processes', points: 10 },
+              { text: '3-4 weeks — some documentation, moderate hand-holding', points: 6 },
+              { text: '5-8 weeks — mostly learning by shadowing and asking questions', points: 3 },
+              { text: '2+ months — nothing is documented, steep learning curve', points: 0 }
+            ]
+          },
+          {
+            id: 10,
+            text: 'If a key team member quit tomorrow, how much knowledge would walk out the door?',
+            options: [
+              { text: 'Very little — everything is documented and transferable', points: 10 },
+              { text: 'Some — core processes are documented but nuances would be lost', points: 5 },
+              { text: 'A lot — they hold significant undocumented knowledge', points: 2 },
+              { text: 'Critical — we\'d be scrambling to figure out what they did', points: 0 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'workflow_handoffs',
+        name: 'Workflow & Handoffs',
+        icon: '🔄',
+        questions: [
+          {
+            id: 11,
+            text: 'What happens when a new lead comes in?',
+            options: [
+              { text: 'Auto-captured in CRM, tagged, assigned, follow-up sequence triggered', points: 10 },
+              { text: 'Manually added to CRM or spreadsheet, then someone follows up', points: 5 },
+              { text: 'Added to a list, follow-up happens when someone remembers', points: 2 },
+              { text: 'Inconsistent — leads sometimes fall through the cracks', points: 0 }
+            ]
+          },
+          {
+            id: 12,
+            text: 'How do projects move from one stage to the next (e.g., sold \u2192 onboarding \u2192 fulfillment)?',
+            options: [
+              { text: 'Automatically — status changes trigger tasks, notifications, and handoffs', points: 10 },
+              { text: 'Semi-automated — some triggers exist, but manual steps in between', points: 5 },
+              { text: 'Manually — someone has to remember to notify the next person', points: 2 },
+              { text: 'Chaotically — handoffs are unclear and things get dropped', points: 0 }
+            ]
+          },
+          {
+            id: 13,
+            text: 'How do you track what stage each client/project is in?',
+            options: [
+              { text: 'Real-time dashboard — I can see status of everything instantly', points: 10 },
+              { text: 'Updated board/list — mostly accurate but requires some digging', points: 5 },
+              { text: 'Spreadsheet or scattered notes — requires manual checking', points: 2 },
+              { text: 'I have to ask the team — no central view exists', points: 0 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'capacity_reporting',
+        name: 'Capacity & Reporting',
+        icon: '📈',
+        questions: [
+          {
+            id: 14,
+            text: 'Can you tell me right now your team\'s utilization rate (how much of their capacity is being used)?',
+            options: [
+              { text: 'Yes — we track it and I can pull it up instantly', points: 10 },
+              { text: 'Roughly — I have a general sense but no exact numbers', points: 5 },
+              { text: 'Not really — I\'d have to dig through data to figure it out', points: 2 },
+              { text: 'No idea — we don\'t track capacity', points: 0 }
+            ]
+          },
+          {
+            id: 15,
+            text: 'How do you know when your agency is ready to take on another client?',
+            options: [
+              { text: 'Data — I check utilization, pipeline, and capacity metrics', points: 10 },
+              { text: 'Gut feel plus some data — I have a rough sense based on workload', points: 5 },
+              { text: 'Gut feel only — I just know when we\'re busy or not', points: 2 },
+              { text: 'I don\'t — we take clients and figure it out after', points: 0 }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const TIERS = [
+      {
+        id: 'red',
+        label: 'You ARE the System',
+        emoji: '\uD83D\uDD34',
+        min: 0, max: 50,
+        color: 'var(--tier-red)',
+        colorHex: '#ef4444',
+        headline: 'Your agency runs on you.',
+        description: 'Decisions, approvals, client communication, project oversight — it all flows through one person. You don\'t have a business, you have a job that owns you.',
+        reality: [
+          'You can\'t take time off without things falling apart',
+          'Growth means more stress, not more profit',
+          'Your team is underutilized because they\'re waiting on you',
+          'You\'re capped at your current revenue until this changes'
+        ],
+        recommendation: 'You don\'t need more leads — you need infrastructure. Until you fix this, every new client just adds more weight on your shoulders.',
+        cta: 'Book a free workflow audit',
+        ctaSub: 'I\'ll show you exactly where the bottlenecks are and how to fix them in 11 days.'
+      },
+      {
+        id: 'orange',
+        label: 'Scaling Will Break Things',
+        emoji: '\uD83D\uDFE0',
+        min: 51, max: 90,
+        color: 'var(--tier-orange)',
+        colorHex: '#f97316',
+        headline: 'You\'ve got some systems, but there are cracks.',
+        description: 'Things work at your current size, but adding 2-3 more clients would expose every weak point. You\'re held together by heroics, not infrastructure.',
+        reality: [
+          'Your team can handle day-to-day, but edge cases fall through',
+          'You\'re still involved in more than you should be',
+          'Handoffs are clunky — things get missed at transition points',
+          'Growth is possible, but it will hurt'
+        ],
+        recommendation: 'You\'re closer than you think. A few targeted fixes could unlock 20-30% more capacity without adding headcount.',
+        cta: 'Book a free workflow audit',
+        ctaSub: 'Plug some gaps now, or book an audit to identify the highest-impact fixes.'
+      },
+      {
+        id: 'yellow',
+        label: 'Almost Ready',
+        emoji: '\uD83D\uDFE1',
+        min: 91, max: 120,
+        color: 'var(--tier-yellow)',
+        colorHex: '#eab308',
+        headline: 'Your operations are solid.',
+        description: 'You\'ve got systems, documentation, and some automation. The team can function without you for most things. You\'re not far from being able to scale without chaos.',
+        reality: [
+          'Your foundation is good, but there\'s still manual work that doesn\'t need to exist',
+          'You probably know what needs to be fixed but haven\'t had time to do it',
+          'You\'re leaving 10-15 hours/week on the table with small inefficiencies',
+          'With a few tweaks, you could handle 2-3 more clients without adding staff'
+        ],
+        recommendation: 'You don\'t need a full rebuild — you need optimization. The ROI on tightening what you have is significant.',
+        cta: 'Book a free strategy call',
+        ctaSub: 'See what those inefficiencies are costing you, or book a call to discuss what "fully optimized" looks like.'
+      },
+      {
+        id: 'green',
+        label: 'Ready to Scale',
+        emoji: '\uD83D\uDFE2',
+        min: 121, max: 150,
+        color: 'var(--tier-green)',
+        colorHex: '#22c55e',
+        headline: 'Your agency runs without you.',
+        description: 'Systems are documented, tools are connected, handoffs are automated, and your team knows what to do. You\'ve built a machine.',
+        reality: [
+          'You can take on more clients without more chaos',
+          'New hires ramp fast because everything is documented',
+          'Your bottleneck is now leads and sales, not fulfillment',
+          'You\'ve got the foundation to grow profitably'
+        ],
+        recommendation: 'You\'re in a strong position. If you want to go from "runs well" to "runs itself," there\'s always another layer of automation. But your priority now is filling the capacity you\'ve created.',
+        cta: 'Book a growth strategy call',
+        ctaSub: 'You\'ve got the ops — now fill the pipeline. Or book a call to discuss growth-stage automation.'
+      }
+    ];
+
+    // Section max points for breakdown
+    const SECTION_MAX = {
+      owner_dependency: 30,
+      systems_tools: 40,
+      documentation_sops: 30,
+      workflow_handoffs: 30,
+      capacity_reporting: 20
+    };
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    const allQuestions = SECTIONS.flatMap(s => s.questions.map(q => ({ ...q, sectionId: s.id, sectionName: s.name })));
+    const totalQuestions = allQuestions.length;
+
+    const state = {
+      currentQuestion: 0,
+      answers: {},
+      totalScore: 0,
+      sectionScores: {},
+      tier: null
+    };
+
+    // ============================================================
+    // DOM REFS
+    // ============================================================
+    const $ = id => document.getElementById(id);
+
+    const screens = {
+      intro: $('screen-intro'),
+      questions: $('screen-questions'),
+      email: $('screen-email'),
+      results: $('screen-results')
+    };
+
+    const progressSection = $('progress-section');
+    const progressCount = $('progress-count');
+    const progressFill = $('progress-fill');
+    const questionInner = $('question-inner');
+    const questionText = $('question-text');
+    const optionsContainer = $('options');
+    const btnPrev = $('btn-prev');
+    const btnNext = $('btn-next');
+    const btnStart = $('btn-start');
+    const emailForm = $('email-form');
+    const emailError = $('email-error');
+
+    // ============================================================
+    // SCREEN NAVIGATION
+    // ============================================================
+    let currentScreenId = 'intro';
+
+    function showScreen(screenId) {
+      const current = screens[currentScreenId];
+      const next = screens[screenId];
+
+      if (current) {
+        current.classList.remove('visible');
+        setTimeout(() => {
+          current.classList.remove('active');
+          next.classList.add('active');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              next.classList.add('visible');
+              // Focus management
+              const firstFocusable = next.querySelector('button, input, select, [tabindex]');
+              if (firstFocusable) firstFocusable.focus();
+            });
+          });
+        }, 400);
+      } else {
+        next.classList.add('active');
+        requestAnimationFrame(() => next.classList.add('visible'));
+      }
+
+      currentScreenId = screenId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Init intro
+    requestAnimationFrame(() => {
+      screens.intro.classList.add('visible');
+    });
+
+    // ============================================================
+    // QUESTION ENGINE
+    // ============================================================
+    function renderQuestion(index, direction) {
+      const q = allQuestions[index];
+      const pct = ((index + 1) / totalQuestions) * 100;
+
+      // Update progress
+      progressFill.style.width = pct + '%';
+      progressCount.textContent = (index + 1) + ' / ' + totalQuestions;
+      progressSection.textContent = q.sectionName;
+
+      // Slide transition
+      const slideOutClass = direction === 'back' ? 'slide-out-right' : 'slide-out-left';
+      const slideInClass = direction === 'back' ? 'slide-in-left' : 'slide-in-right';
+
+      questionInner.classList.add(slideOutClass);
+
+      setTimeout(() => {
+        // Update content
+        questionText.textContent = q.text;
+        renderOptions(q);
+
+        questionInner.classList.remove(slideOutClass);
+        questionInner.classList.add(slideInClass);
+
+        setTimeout(() => {
+          questionInner.classList.remove(slideInClass);
+        }, 350);
+      }, 280);
+
+      // Update nav
+      btnPrev.disabled = index === 0;
+      btnNext.disabled = !state.answers[q.id] && state.answers[q.id] !== 0;
+      btnNext.querySelector ? null : null;
+      const nextLabel = index === totalQuestions - 1 ? 'See Results' : 'Next';
+      btnNext.textContent = nextLabel;
+    }
+
+    function renderOptions(q) {
+      optionsContainer.innerHTML = '';
+      const savedAnswer = state.answers[q.id];
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt.text;
+        btn.setAttribute('aria-pressed', savedAnswer !== undefined && savedAnswer.optionIndex === i);
+
+        if (savedAnswer !== undefined && savedAnswer.optionIndex === i) {
+          btn.classList.add('selected');
+        }
+
+        btn.addEventListener('click', () => selectOption(q.id, i, opt.points));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(questionId, optionIndex, points) {
+      state.answers[questionId] = { optionIndex, points };
+
+      // Update visual
+      document.querySelectorAll('.option-btn').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === optionIndex);
+        btn.setAttribute('aria-pressed', i === optionIndex);
+      });
+
+      // Enable next
+      btnNext.disabled = false;
+
+      // Auto-advance after delay
+      setTimeout(() => {
+        if (state.currentQuestion < totalQuestions - 1) {
+          goNext();
+        } else {
+          // Last question — go to email
+          showScreen('email');
+        }
+      }, 500);
+    }
+
+    function goNext() {
+      if (state.currentQuestion < totalQuestions - 1) {
+        state.currentQuestion++;
+        renderQuestion(state.currentQuestion, 'forward');
+      } else {
+        showScreen('email');
+      }
+    }
+
+    function goPrev() {
+      if (state.currentQuestion > 0) {
+        state.currentQuestion--;
+        renderQuestion(state.currentQuestion, 'back');
+      }
+    }
+
+    // Render first question without slide animation
+    function renderFirstQuestion() {
+      const q = allQuestions[0];
+      progressFill.style.width = ((1 / totalQuestions) * 100) + '%';
+      progressCount.textContent = '1 / ' + totalQuestions;
+      progressSection.textContent = q.sectionName;
+      questionText.textContent = q.text;
+      renderOptions(q);
+      btnPrev.disabled = true;
+      btnNext.disabled = true;
+      btnNext.textContent = 'Next';
+    }
+
+    // ============================================================
+    // SCORING
+    // ============================================================
+    function calculateScores() {
+      state.sectionScores = {};
+      state.totalScore = 0;
+
+      SECTIONS.forEach(section => {
+        let sectionTotal = 0;
+        section.questions.forEach(q => {
+          const answer = state.answers[q.id];
+          if (answer) sectionTotal += answer.points;
+        });
+        state.sectionScores[section.id] = sectionTotal;
+        state.totalScore += sectionTotal;
+      });
+
+      state.tier = TIERS.find(t => state.totalScore >= t.min && state.totalScore <= t.max) || TIERS[0];
+    }
+
+    // ============================================================
+    // EMAIL CAPTURE
+    // ============================================================
+    emailForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const email = $('input-email').value.trim();
+      const name = $('input-name').value.trim();
+      const agencySize = $('input-agency-size').value;
+      const revenue = $('input-revenue').value;
+
+      // Validate email
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailError.classList.add('show');
+        $('input-email').focus();
+        return;
+      }
+
+      emailError.classList.remove('show');
+
+      // Calculate scores for webhook
+      calculateScores();
+
+      // Disable button
+      const submitBtn = $('btn-submit');
+      submitBtn.classList.add('btn-loading');
+      submitBtn.disabled = true;
+
+      // Send to webhook
+      sendToWebhook({
+        name,
+        email,
+        agency_size: agencySize,
+        monthly_revenue: revenue,
+        score: state.totalScore,
+        tier: state.tier.id,
+        tier_label: state.tier.label,
+        section_scores: state.sectionScores
+      });
+
+      // Show results after brief delay
+      setTimeout(() => {
+        showScreen('results');
+        setTimeout(() => animateResults(), 500);
+      }, 600);
+    });
+
+    function sendToWebhook(data) {
+      if (!WEBHOOK_URL) return;
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).catch(() => {});
+    }
+
+    // ============================================================
+    // RESULTS ANIMATION
+    // ============================================================
+    function animateResults() {
+      const tier = state.tier;
+      const score = state.totalScore;
+      const scorePct = (score / 150) * 100;
+
+      // 1. Score ring
+      const ringFill = $('score-ring-fill');
+      const ringGlow = $('score-ring-glow');
+      ringFill.style.setProperty('--ring-color', tier.colorHex);
+      ringGlow.style.setProperty('--ring-color', tier.colorHex);
+
+      // Animate ring fill
+      let currentPct = 0;
+      const ringInterval = setInterval(() => {
+        currentPct += 0.8;
+        if (currentPct >= scorePct) {
+          currentPct = scorePct;
+          clearInterval(ringInterval);
+        }
+        ringFill.style.setProperty('--score-pct', currentPct + '%');
+        ringGlow.style.setProperty('--score-pct', currentPct + '%');
+      }, 12);
+
+      // 2. Counter
+      animateCounter($('score-number'), 0, score, 1500);
+
+      // 3. Tier card (delay 600ms)
+      setTimeout(() => {
+        const tierCard = $('tier-card');
+        const tierBadge = $('tier-badge');
+        tierBadge.textContent = tier.emoji + ' ' + tier.label;
+        tierBadge.style.background = tier.colorHex + '1a';
+        tierBadge.style.color = tier.colorHex;
+        tierBadge.style.border = '1px solid ' + tier.colorHex + '40';
+
+        $('tier-title').textContent = tier.headline;
+        $('tier-description').textContent = tier.description;
+
+        // Reality list
+        const realityList = $('tier-reality');
+        realityList.innerHTML = '';
+        tier.reality.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          li.querySelector ? null : null;
+          realityList.appendChild(li);
+        });
+        // Color the bullets
+        realityList.querySelectorAll('li').forEach(li => {
+          li.style.setProperty('--bullet-color', tier.colorHex);
+        });
+
+        $('tier-recommendation').textContent = tier.recommendation;
+
+        tierCard.classList.add('visible');
+      }, 600);
+
+      // Style reality bullets with tier color
+      setTimeout(() => {
+        let dynStyle = document.getElementById('tier-dynamic-style');
+        if (!dynStyle) {
+          dynStyle = document.createElement('style');
+          dynStyle.id = 'tier-dynamic-style';
+          document.head.appendChild(dynStyle);
+        }
+        dynStyle.textContent = '.tier-reality li::before { background: ' + tier.colorHex + '; box-shadow: 0 0 8px ' + tier.colorHex + '60; }';
+      }, 600);
+
+      // 4. Breakdown bars (delay 1000ms)
+      setTimeout(() => {
+        renderBreakdownBars();
+        $('breakdown-section').classList.add('visible');
+      }, 1000);
+
+      // 5. CTA (delay 1800ms)
+      setTimeout(() => {
+        $('results-cta-text').textContent = tier.cta;
+        $('results-cta-btn').href = CTA_LINK;
+        $('cta-subtext').textContent = tier.ctaSub;
+        $('results-cta').classList.add('visible');
+      }, 1800);
+    }
+
+    function renderBreakdownBars() {
+      const container = $('breakdown-bars');
+      container.innerHTML = '';
+
+      SECTIONS.forEach((section, i) => {
+        const score = state.sectionScores[section.id] || 0;
+        const maxScore = SECTION_MAX[section.id];
+        const pct = (score / maxScore) * 100;
+
+        const barColor = pct >= 80 ? 'var(--tier-green)' :
+                         pct >= 55 ? 'var(--tier-yellow)' :
+                         pct >= 35 ? 'var(--tier-orange)' : 'var(--tier-red)';
+
+        const bar = document.createElement('div');
+        bar.className = 'breakdown-bar';
+        bar.innerHTML =
+          '<span class="bar-label">' + section.icon + ' ' + section.name + '</span>' +
+          '<div class="bar-track"><div class="bar-fill" style="background:' + barColor + '"></div></div>' +
+          '<span class="bar-score">' + score + ' / ' + maxScore + '</span>';
+        container.appendChild(bar);
+
+        // Stagger animation
+        setTimeout(() => {
+          bar.querySelector('.bar-fill').style.width = pct + '%';
+        }, 200 + (i * 200));
+      });
+    }
+
+    function animateCounter(element, start, end, duration) {
+      let startTime = null;
+
+      function step(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(easeProgress * (end - start) + start);
+        element.textContent = value;
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          element.textContent = end;
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+    btnStart.addEventListener('click', () => {
+      renderFirstQuestion();
+      showScreen('questions');
+    });
+
+    btnNext.addEventListener('click', () => {
+      goNext();
+    });
+
+    btnPrev.addEventListener('click', () => {
+      goPrev();
+    });
+
+    // Hide email error on input
+    $('input-email').addEventListener('input', () => {
+      emailError.classList.remove('show');
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (currentScreenId !== 'questions') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        if (!btnNext.disabled) {
+          e.preventDefault();
+          goNext();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (!btnPrev.disabled) {
+          e.preventDefault();
+          goPrev();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
