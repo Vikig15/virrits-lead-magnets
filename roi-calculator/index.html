@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency ROI Calculator - Calculate Cost of Manual Operations | VIRRITS</title>
+  <meta name="description" content="Free calculator showing agency owners the real dollar cost of operational inefficiencies. Most agencies lose $8,400/month to manual operations. Find your number in 60 seconds.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Calculate Your Agency's Hidden Operational Costs">
+  <meta property="og:description" content="Most agencies lose $8,400/month to manual operations. Calculate your real cost in 60 seconds with our free ROI calculator.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💸</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* === CSS RESET & BASE === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Brand Colors */
+      --purple: #9333ea;
+      --purple-dark: #6b21a8;
+      --purple-mid: #7c3aed;
+      --purple-light: #a855f7;
+      --green: #22c55e;
+      --green-light: #4ade80;
+      --cyan: #06b6d4;
+      --cyan-light: #22d3ee;
+
+      /* Backgrounds */
+      --bg-primary: #0a0a0b;
+      --bg-card: #111115;
+      --bg-alt: #0f0f14;
+
+      /* Glows */
+      --glow-purple: rgba(147,51,234,0.15);
+      --glow-purple-strong: rgba(147,51,234,0.35);
+      --glow-green: rgba(34,197,94,0.15);
+      --glow-green-strong: rgba(34,197,94,0.3);
+      --glow-cyan: rgba(6,182,212,0.15);
+
+      /* Borders */
+      --border-subtle: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.15);
+      --border-glow: rgba(147,51,234,0.5);
+
+      /* Typography */
+      --font-headline: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: rgba(255,255,255,0.95);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      cursor: none;
+    }
+
+    /* === CUSTOM CURSOR === */
+    .cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green);
+      pointer-events: none;
+      z-index: 10000;
+      mix-blend-mode: screen;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s;
+      box-shadow: 0 0 20px var(--glow-green-strong), 0 0 40px var(--glow-green);
+    }
+
+    .cursor-trail {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple);
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: screen;
+      transform: translate(-50%, -50%);
+      opacity: 0.5;
+      box-shadow: 0 0 15px var(--glow-purple-strong);
+    }
+
+    /* === ANIMATED MESH GRADIENT BACKGROUND === */
+    .mesh-gradient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.8;
+      background:
+        radial-gradient(at 27% 37%, var(--purple-dark) 0px, transparent 50%),
+        radial-gradient(at 97% 21%, var(--purple) 0px, transparent 50%),
+        radial-gradient(at 52% 99%, var(--cyan) 0px, transparent 50%),
+        radial-gradient(at 10% 29%, var(--green) 0px, transparent 50%),
+        radial-gradient(at 97% 96%, var(--purple-mid) 0px, transparent 50%),
+        radial-gradient(at 33% 50%, var(--cyan-light) 0px, transparent 50%),
+        radial-gradient(at 79% 53%, var(--purple-light) 0px, transparent 50%);
+      filter: blur(100px) saturate(150%);
+      animation: meshMove 20s ease-in-out infinite;
+    }
+
+    @keyframes meshMove {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* === PARTICLE GRID === */
+    .particle-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.15;
+      background-image:
+        linear-gradient(var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 30s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    /* === GRAIN TEXTURE === */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* === LAYOUT === */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      text-align: center;
+      padding: 4rem 0 3rem;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid var(--green);
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 2rem;
+      box-shadow: 0 0 20px var(--glow-green), inset 0 0 10px var(--glow-green);
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px var(--glow-green), inset 0 0 10px var(--glow-green); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px var(--glow-green-strong), inset 0 0 15px var(--glow-green); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, var(--purple-light) 50%, var(--cyan-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: heroGlow 3s ease-in-out infinite;
+      text-shadow: 0 0 40px var(--glow-purple-strong);
+    }
+
+    @keyframes heroGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+
+    .subhead {
+      font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      line-height: 1.5;
+    }
+
+    /* === CALCULATOR SECTION === */
+    .calculator {
+      display: flex;
+      justify-content: center;
+      padding: 2rem 0 4rem;
+      perspective: 2000px;
+    }
+
+    .calculator-card {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(17,17,21,0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow:
+        0 8px 32px var(--glow-purple),
+        0 0 0 1px var(--border-glow),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px) rotateX(0deg); }
+      50% { transform: translateY(-10px) rotateX(1deg); }
+    }
+
+    .calculator-card:hover {
+      border-color: var(--border-strong);
+      box-shadow:
+        0 12px 48px var(--glow-purple-strong),
+        0 0 0 1px var(--purple),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+      transform: translateY(-8px) rotateX(2deg);
+    }
+
+    /* Holographic border effect */
+    .calculator-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      bottom: -1px;
+      background: linear-gradient(
+        45deg,
+        var(--purple),
+        var(--cyan),
+        var(--green),
+        var(--purple)
+      );
+      border-radius: 24px;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.5s;
+      animation: holographicRotate 4s linear infinite;
+      background-size: 300% 300%;
+    }
+
+    @keyframes holographicRotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .calculator-card:hover::before {
+      opacity: 0.3;
+    }
+
+    .calculator-card h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin-bottom: 2rem;
+      color: #fff;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* === FORM INPUTS === */
+    .input-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .input-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .input-group:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 0.625rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: rgba(15,15,20,0.7);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.125rem;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 56px;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--green);
+      background: rgba(15,15,20,0.95);
+      box-shadow:
+        0 0 0 3px var(--glow-green),
+        0 4px 12px var(--glow-green);
+      transform: translateY(-2px);
+    }
+
+    .input-field:hover:not(:focus) {
+      border-color: var(--border-strong);
+      background: rgba(15,15,20,0.85);
+    }
+
+    /* === RESULTS SECTION === */
+    .results {
+      text-align: center;
+      padding: 4rem 0;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .results.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cost-display {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .cost-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .amount {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--green-light) 0%, var(--green) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px var(--glow-green-strong));
+      animation: neonPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% { filter: drop-shadow(0 0 30px var(--glow-green-strong)); }
+      50% { filter: drop-shadow(0 0 50px var(--glow-green-strong)) drop-shadow(0 0 80px var(--glow-green)); }
+    }
+
+    .period {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .annual-cost {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    .recovery-msg {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+
+    /* === CTA BUTTON === */
+    .cta-button {
+      display: inline-block;
+      padding: 1.25rem 3rem;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color: #000;
+      font-weight: 900;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow:
+        0 4px 20px var(--glow-green),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-family: var(--font-body);
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .cta-button:hover::before {
+      left: 100%;
+    }
+
+    .cta-button:hover {
+      box-shadow:
+        0 8px 40px var(--glow-green-strong),
+        0 0 60px var(--glow-green),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .cta-button:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 767px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+
+      .hero {
+        padding: 2rem 0 1.5rem;
+      }
+
+      .calculator-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-button {
+        width: 100%;
+        padding: 1.125rem 2rem;
+      }
+
+      /* Disable 3D effects on mobile */
+      .calculator-card {
+        transform: none !important;
+      }
+
+      .calculator-card:hover {
+        transform: translateY(-4px) !important;
+      }
+    }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* === FALLBACK FOR NO BACKDROP-FILTER === */
+    @supports not (backdrop-filter: blur(30px)) {
+      .calculator-card {
+        background: rgba(17,17,21,0.95);
+      }
+    }
+
+    /* === HIDE CURSOR ON TOUCH DEVICES === */
+    @media (hover: none) {
+      .cursor,
+      .cursor-trail {
+        display: none;
+      }
+
+      body {
+        cursor: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-trail"></div>
+
+  <!-- Animated Background -->
+  <div class="mesh-gradient"></div>
+  <div class="particle-grid"></div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="badge">Free ROI Calculator</div>
+      <h1>You're Bleeding Money<br>Every Single Month</h1>
+      <p class="subhead">Most agency owners don't realize how much time they're wasting on manual operations. Calculate your real cost in 60 seconds.</p>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator">
+      <div class="calculator-card">
+        <h2>Calculate Your Hidden Costs</h2>
+        <form id="roi-form" onsubmit="return false;">
+          <div class="input-grid">
+            <div class="input-group">
+              <label class="input-label" for="owner-hours">Owner Hours/Week on Repetitive Tasks</label>
+              <input
+                type="number"
+                id="owner-hours"
+                class="input-field"
+                value="7"
+                min="0"
+                max="80"
+                step="0.5"
+                placeholder="7"
+              >
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="team-size">Number of Team Members</label>
+              <input
+                type="number"
+                id="team-size"
+                class="input-field"
+                value="5"
+                min="0"
+                max="100"
+                step="1"
+                placeholder="5"
+              >
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="team-hours">Team Hours/Week on Manual Operations</label>
+              <input
+                type="number"
+                id="team-hours"
+                class="input-field"
+                value="3"
+                min="0"
+                max="40"
+                step="0.5"
+                placeholder="3"
+              >
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="owner-rate">Your Hourly Rate</label>
+              <input
+                type="number"
+                id="owner-rate"
+                class="input-field"
+                value="75"
+                min="0"
+                max="500"
+                step="5"
+                placeholder="75"
+              >
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="team-rate">Average Team Member Hourly Cost</label>
+              <input
+                type="number"
+                id="team-rate"
+                class="input-field"
+                value="35"
+                min="0"
+                max="200"
+                step="5"
+                placeholder="35"
+              >
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results" id="results">
+      <div class="cost-display">
+        <span class="cost-label">You're losing approximately</span>
+        <span class="amount" id="monthly-cost">$0</span>
+        <span class="period">per month</span>
+      </div>
+      <div class="annual-cost" id="annual-cost">That's $0 per year</div>
+      <p class="recovery-msg">With optimized systems, most agencies recover 60-80% of this within 30 days.</p>
+      <a href="https://cal.com/viktor-georgiev-bujoqr/1-1-systems-with-viktor" class="cta-button" target="_blank" rel="noopener">Get Your Free Workflow Audit</a>
+    </section>
+  </div>
+
+  <script>
+    // === CUSTOM CURSOR ===
+    const cursor = document.querySelector('.cursor');
+    const cursorTrail = document.querySelector('.cursor-trail');
+    let mouseX = 0, mouseY = 0;
+    let trailX = 0, trailY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      const diffX = mouseX - trailX;
+      const diffY = mouseY - trailY;
+
+      trailX += diffX * 0.1;
+      trailY += diffY * 0.1;
+
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+
+      cursorTrail.style.left = trailX + 'px';
+      cursorTrail.style.top = trailY + 'px';
+
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // === CALCULATOR LOGIC ===
+    const ownerHoursInput = document.getElementById('owner-hours');
+    const teamSizeInput = document.getElementById('team-size');
+    const teamHoursInput = document.getElementById('team-hours');
+    const ownerRateInput = document.getElementById('owner-rate');
+    const teamRateInput = document.getElementById('team-rate');
+
+    const monthlyDisplay = document.getElementById('monthly-cost');
+    const annualDisplay = document.getElementById('annual-cost');
+    const resultsSection = document.getElementById('results');
+
+    function calculateROI() {
+      // Get values with fallbacks to defaults
+      const ownerHours = parseFloat(ownerHoursInput.value) || 7;
+      const teamSize = parseFloat(teamSizeInput.value) || 5;
+      const teamHours = parseFloat(teamHoursInput.value) || 3;
+      const ownerRate = parseFloat(ownerRateInput.value) || 75;
+      const teamRate = parseFloat(teamRateInput.value) || 35;
+
+      // Calculate monthly costs
+      const ownerMonthlyCost = ownerHours * ownerRate * 4; // 4 weeks
+      const teamMonthlyCost = teamSize * teamHours * teamRate * 4;
+      const totalMonthlyCost = ownerMonthlyCost + teamMonthlyCost;
+
+      // Calculate annual cost
+      const annualCost = totalMonthlyCost * 12;
+
+      // Show results section if hidden
+      if (!resultsSection.classList.contains('visible')) {
+        resultsSection.classList.add('visible');
+      }
+
+      // Animate values
+      animateValue(monthlyDisplay, 0, totalMonthlyCost, 1000);
+
+      // Update annual with formatted text
+      setTimeout(() => {
+        annualDisplay.textContent = `That's $${annualCost.toLocaleString('en-US', { maximumFractionDigits: 0 })} per year`;
+      }, 500);
+    }
+
+    function animateValue(element, start, end, duration) {
+      let startTime = null;
+      const startValue = start;
+      const endValue = end;
+
+      function step(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+
+        // Easing function (ease-out)
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+
+        const value = Math.floor(easeProgress * (endValue - startValue) + startValue);
+        element.textContent = '$' + value.toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    // Input validation
+    function validateInput(input) {
+      const value = parseFloat(input.value);
+
+      // Remove non-numeric characters except decimal
+      input.value = input.value.replace(/[^0-9.]/g, '');
+
+      // Ensure positive values
+      if (value < 0) {
+        input.value = 0;
+      }
+
+      // Cap at maximum values
+      const maxValues = {
+        'owner-hours': 80,
+        'team-size': 100,
+        'team-hours': 40,
+        'owner-rate': 500,
+        'team-rate': 200
+      };
+
+      if (value > maxValues[input.id]) {
+        input.value = maxValues[input.id];
+      }
+    }
+
+    // Bind events to all inputs
+    const inputs = [ownerHoursInput, teamSizeInput, teamHoursInput, ownerRateInput, teamRateInput];
+
+    inputs.forEach(input => {
+      input.addEventListener('input', () => {
+        validateInput(input);
+        calculateROI();
+      });
+
+      input.addEventListener('blur', () => {
+        // Set default if empty
+        if (!input.value) {
+          input.value = input.getAttribute('value');
+          calculateROI();
+        }
+      });
+    });
+
+    // Calculate on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateROI();
+    });
+
+    // 3D card tilt effect with smooth interpolation
+    const card = document.querySelector('.calculator-card');
+    let cardRotateX = 0;
+    let cardRotateY = 0;
+    let targetRotateX = 0;
+    let targetRotateY = 0;
+    let isHovering = false;
+
+    card.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 768) return; // Disable on mobile
+
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      // Reduced sensitivity (from /20 to /50) for smoother, subtler movement
+      targetRotateX = (y - centerY) / 50;
+      targetRotateY = (centerX - x) / 50;
+
+      isHovering = true;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      targetRotateX = 0;
+      targetRotateY = 0;
+      isHovering = false;
+    });
+
+    // Smooth animation loop for card tilt
+    function animateCardTilt() {
+      // Smooth interpolation (lerp) - adjust 0.08 for more/less smoothness
+      const lerpFactor = 0.08;
+      cardRotateX += (targetRotateX - cardRotateX) * lerpFactor;
+      cardRotateY += (targetRotateY - cardRotateY) * lerpFactor;
+
+      // Only update if values changed significantly (reduces jank)
+      if (Math.abs(targetRotateX - cardRotateX) > 0.01 || Math.abs(targetRotateY - cardRotateY) > 0.01 || isHovering) {
+        card.style.transform = `perspective(2000px) rotateX(${cardRotateX}deg) rotateY(${cardRotateY}deg) translateY(-8px)`;
+      }
+
+      requestAnimationFrame(animateCardTilt);
+    }
+
+    animateCardTilt();
+  </script>
+</body>
+</html>
